@@ -1,0 +1,123 @@
+/* App-specific styles */
+
+/* Smooth scroll behavior disabled for GSAP control */
+html {
+  scroll-behavior: auto;
+}
+
+/* Ensure sections stack properly */
+main > section {
+  will-change: transform, opacity;
+}
+
+/* Glass card hover effects */
+.glass-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+}
+
+/* Slider styling */
+[data-slot="slider-track"] {
+  background: rgba(255, 255, 255, 0.1) !important;
+  height: 6px !important;
+  border-radius: 3px;
+}
+
+[data-slot="slider-range"] {
+  background: #2D6BFF !important;
+}
+
+[data-slot="slider-thumb"] {
+  background: #2D6BFF !important;
+  border: 2px solid #F4F7FF !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Switch styling */
+[data-slot="switch"] {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-slot="switch"][data-state="checked"] {
+  background: #2D6BFF !important;
+}
+
+[data-slot="switch-thumb"] {
+  background: #F4F7FF !important;
+}
+
+/* Accordion styling */
+[data-slot="accordion-trigger"] {
+  padding: 1.25rem 0;
+}
+
+[data-slot="accordion-content"] {
+  overflow: hidden;
+}
+
+/* Button hover lift */
+.btn-primary,
+.btn-secondary {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+/* Ticker animation */
+@keyframes ticker-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .section-pinned > div[class*="absolute"] {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 90% !important;
+    max-width: none !important;
+    margin: 0 auto 2rem !important;
+  }
+  
+  .section-pinned {
+    height: auto !important;
+    min-height: 100vh;
+    padding: 6rem 0 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .glass-card {
+    padding: 1.5rem !important;
+  }
+  
+  .section-pinned {
+    padding: 5rem 0 1rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
